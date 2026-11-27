@@ -1,0 +1,29 @@
+
+/* TOKENS — palet Champagne & Emerald Ink. Ubah warna di sini saja. */
+:root{
+color-scheme:light dark;
+--bg:#ece1c9;          /* champagne: permukaan utama */
+--nl:#fbf5e6;          /* sisi terang bayangan neumorphic */
+--nd:#c7b68e;          /* sisi gelap bayangan neumorphic */
+--ink:#0b3b2e;         /* emerald ink: teks */
+--mut:#3d594e;         /* teks sekunder (kontras >= 4.5:1) */
+--em:#0f6b4f;          /* emerald: aksen utama */
+--em2:#0a4a37;
+--gold:#b08a2e;
+--on-em:#f6efdc;       /* teks di atas emerald */
+--ok-bg:#cfe6d6;--ok-tx:#0a4a37;
+--wn-bg:#f1de9c;--wn-tx:#5e4200;
+--bd-bg:#f0c7bf;--bd-tx:#7a1f14;
+--line:rgba(11,59,46,.16);
+--raise:8px 8px 18px var(--nd),-8px -8px 18px var(--nl);
+--raise-s:4px 4px 9px var(--nd),-4px -4px 9px var(--nl);
+--inset:inset 5px 5px 10px var(--nd),inset -5px -5px 10px var(--nl);
+--inset-s:inset 3px 3px 6px var(--nd),inset -3px -3px 6px var(--nl);
+--ok:var(--ok-tx);--warn:var(--wn-tx);--bad:var(--bd-tx);--tx:var(--ink);--b:var(--em);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0f2b23;--nl:#173d32;--nd:#071a14;--ink:#f1e6c8;--mut:#b9c9bb;--em:#6fd1a6;--em2:#3fae83;--gold:#e0c07a;--on-em:#06241b;
+--ok-bg:#1d4a39;--ok-tx:#bff0d6;--wn-bg:#4d3f17;--wn-tx:#f6df9a;--bd-bg:#55231d;--bd-tx:#ffc9c0;--line:rgba(241,230,200,.18)}}
+

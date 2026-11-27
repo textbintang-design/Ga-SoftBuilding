@@ -1,0 +1,14 @@
+
+.tw-top{overflow-x:auto;overflow-y:hidden;height:14px;overscroll-behavior-x:contain;margin:0 0 4px;border-radius:8px}.tw-top>div{height:1px}
+.card.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.card.tw table{min-width:max-content}
+.dbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}.dbar .dl{font-weight:600;font-size:13px}.dbar .dn{font-size:13px;opacity:.8}.dbar input,.dbar select{min-height:38px}
+.shl{display:grid;gap:8px;max-height:52vh;overflow:auto;margin-top:10px}.shr{display:grid;grid-template-columns:auto 1fr minmax(120px,170px);gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--bd,rgba(128,128,128,.3));border-radius:10px}.shr small{display:block;opacity:.7}
+.docpv{background:#fff;color:#111;max-width:min(860px,94vw);max-height:86vh;overflow:auto;padding:28px;border-radius:12px;line-height:1.6}.docpv table{border-collapse:collapse}.docpv td,.docpv th{border:1px solid #ccc;padding:4px 8px}
+@media(max-width:720px){main{padding-left:10px!important;padding-right:10px!important}.tbar{flex-wrap:wrap;gap:8px}.tbar .srch{flex:1 1 100%}.card.tw th,.card.tw td{padding:8px 10px;font-size:13px}.shr{grid-template-columns:auto 1fr}.shr select{grid-column:1/-1}.modal .box{width:calc(100vw - 20px);max-height:92vh;overflow:auto}.docpv{padding:16px}}
+@media(min-width:1400px){.card.tw th,.card.tw td{padding-inline:14px}}
+/* v4 performa */
+tbody tr:nth-child(n+13){animation:none!important}
+html.scrolling .bn-art,html.scrolling .net i{animation-play-state:paused!important}
+html.scrolling .card,html.scrolling .btn{transition:none!important}
+@media(prefers-reduced-motion:reduce){tbody tr{animation:none!important}}
+

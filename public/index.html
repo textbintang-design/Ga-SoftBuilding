@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GA Maju – General Affair</title>
+<meta name="description" content="GA Maju: kelola aset, service kendaraan, pengajuan, kasbon dan proyek General Affair dalam satu tempat.">
+<meta name="theme-color" content="#ece1c9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f2b23" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GA Maju">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="GA Maju – General Affair Control">
+<meta property="og:description" content="Pantau aset, service kendaraan, pengajuan & proyek GA dalam satu dashboard.">
+<meta property="og:image" content="https://GANTI-DOMAIN-ANDA.netlify.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="/css/01-tokens.css">
+<link rel="stylesheet" href="/css/02-base.css">
+<link rel="stylesheet" href="/css/03-neumorphism.css">
+<link rel="stylesheet" href="/css/04-dashboard.css">
+<link rel="stylesheet" href="/css/05-a11y-mobile.css">
+<link rel="stylesheet" href="/css/06-table-scroll.css">
+<link rel="stylesheet" href="/css/07-loading-docs.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><b>Memuat GA Maju…</b></div>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+<div class="app">
+<aside id="side" aria-label="Menu utama">
+  <div class="logo"><span>🚀</span><div>GA Maju<small>General Affair Control</small></div></div>
+  <div class="net" id="net"><i></i>Mode lokal</div>
+  <button class="chip lo" id="lo" style="display:none">⎋ Keluar</button>
+  <nav aria-label="Navigasi utama">
+    <a href="#dashboard" data-r="dashboard"><i>🪐</i>Dashboard</a>
+    <div class="grp">Aset</div>
+    <a href="#kendaraan" data-r="kendaraan"><i>🚗</i>Aset Kendaraan</a>
+    <a href="#service" data-r="service"><i>🔧</i>Service Kendaraan</a>
+    <a href="#apar" data-r="apar"><i>🧯</i>Asset APAR</a>
+    <a href="#asuransi" data-r="asuransi"><i>🛡️</i>Asuransi</a>
+    <a href="#askend" data-r="askend"><i>🚘</i>Asuransi Kendaraan</a>
+    <a href="#laptop" data-r="laptop"><i>💻</i>Laptop</a>
+    <a href="#terjual" data-r="terjual"><i>🏷️</i>Terjual</a>
+    <a href="#dimusnahkan" data-r="dimusnahkan"><i>🗑️</i>Dimusnahkan</a>
+    <a href="#asettambahan" data-r="asettambahan"><i>📦</i>Aset Tambahan</a>
+    <div class="grp">Peralatan</div>
+    <a href="#peralatan" data-r="peralatan"><i>🛠️</i>Peralatan</a>
+    <a href="#kabel" data-r="kabel"><i>🔌</i>Data Kabel</a>
+    <div class="grp tg" id="agrp">Area <span>▾</span></div>
+    <div class="alist" id="alist"></div>
+    <div class="grp">Keuangan</div>
+    <a href="#pengeluaran" data-r="pengeluaran"><i>💸</i>Pengeluaran</a>
+    <div class="grp">Pengajuan</div>
+    <a href="#pengajuan" data-r="pengajuan"><i>🧾</i>Pengajuan &amp; Kasbon</a>
+    <div class="grp">Operasional</div>
+    <a href="#proyek" data-r="proyek"><i>🛰️</i>Proyek</a>
+    <a href="#recap" data-r="recap"><i>📊</i>Recap Pengeluaran</a>
+    <div class="grp">Menu Kustom</div>
+    <div id="clist"></div>
+    <button class="chip" id="newMenu" style="width:calc(100% - 12px);margin:6px">＋ Menu dari Excel</button>
+  </nav>
+</aside>
+<main id="main" tabindex="-1">
+  <div class="top">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button id="burger" aria-label="Buka menu" aria-controls="side" aria-expanded="false">☰</button>
+      <div><h1 id="title" tabindex="-1"></h1><div class="sub-t" id="subt"></div></div>
+    </div>
+    <div class="xl"><button class="btn ghost" id="cmBtn" style="display:none">⚙ Ubah Menu</button><button class="btn ghost" id="tpBtn">📄 Template</button><button class="btn ghost" id="imBtn">⬆ Import Excel</button><button class="btn ghost" id="exBtn">⬇ Export Excel</button><button class="btn" id="addBtn">＋ Tambah Data</button></div>
+  <input type="file" id="xf" accept=".xlsx,.xls,.csv" hidden><input type="file" id="cxf" accept=".xlsx,.xls,.csv" hidden>
+  </div>
+  <div id="view" class="view"></div>
+</main>
+</div>
+
+<div class="modal" id="login"><div class="card box"><h3>🔒 Masuk GA Maju</h3>
+  <label>Nama Anda</label><input id="lname" placeholder="mis. Rina - Bandung" autocomplete="name">
+  <label>PIN</label><input id="lpass" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN">
+  <div id="lerr" role="alert" style="color:var(--bad);font-size:13px;margin-top:10px;min-height:18px"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="llocal">Mode lokal</button><button class="btn" id="lgo">Masuk</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="lb"><div id="lbg" class="lbg"></div></div>
+<div class="modal" id="cm"><div class="card box cmb">
+  <h3 id="cmt">Menu dari Excel</h3>
+  <label>Nama Menu (tampil di sidebar)</label><input id="cmn" placeholder="mis. Data Meteran Listrik">
+  <label>Ikon (emoji, opsional)</label><input id="cmi" maxlength="4" placeholder="📑">
+  <div id="cmsw"></div>
+  <div class="sub-t" id="cmin" style="margin-top:10px"></div>
+  <div class="cmh"><span>Judul kolom (sesuai file, bisa diedit)</span><span>Format</span></div>
+  <div class="cmlist" id="cmc"></div>
+  <div class="sub-t" style="margin-top:8px">📷 Kolom Foto selalu disertakan di paling kiri (maks 30 foto per baris), jadi foto bisa ditambahkan kapan saja.</div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap">
+    <button class="btn danger" style="margin-right:auto;display:none" id="cmd">🗑 Hapus Menu</button>
+    <button class="btn ghost" id="cmx">Batal</button>
+    <button class="btn" id="cms">Buat Menu</button>
+  </div>
+</div></div>
+<div class="modal" id="modal"><div class="card box">
+  <h3 id="mt">Tambah</h3><div id="mf"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+    <button class="btn ghost" id="mc">Batal</button>
+    <button class="btn" id="ms">Simpan</button>
+  </div>
+</div></div>
+<script src="/js/core/01-loading.js"></script>
+<script src="/js/model/02-model.js"></script>
+<script src="/js/views/03-render.js"></script>
+<script src="/js/views/04-form.js"></script>
+<script src="/js/ui/05-toast-seed.js"></script>
+<script src="/js/excel/06-xlsx-images.js"></script>
+<script src="/js/excel/07-excel.js"></script>
+<script src="/js/ui/08-dropdown.js"></script>
+<script src="/js/photos/09-upload.js"></script>
+<script src="/js/net/10-net.js"></script>
+<script src="/js/photos/11-interact.js"></script>
+<script src="/js/features/12-custom-menu.js"></script>
+<script src="/js/features/13-extras.js"></script>
+<script src="/js/data/14-quotes.js"></script>
+<script src="/js/features/15-tasks.js"></script>
+<script src="/js/features/16-dashboard.js"></script>
+<script src="/js/ui/17-ux-a11y.js"></script>
+<script src="/js/ui/18-perf-images.js"></script>
+<script src="/js/core/19-first-render.js"></script>
+<script src="/js/features/20-addon-v2.js"></script>
+<script src="/js/features/21-patch-v3-ui.js"></script>
+<link rel="stylesheet" href="/css/08-table-scroll-v4.css">
+<script src="/js/features/22-patch-v4.js"></script>
+<script src="/js/features/23-documents.js"></script>
+<link rel="stylesheet" href="/css/09-sheets.css">
+<script src="/js/features/24-sheets.js"></script>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

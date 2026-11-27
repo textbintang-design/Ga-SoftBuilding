@@ -1,0 +1,26 @@
+
+/* LEMBAR (SHEET TAB) — bar tab ala Excel di bawah tabel */
+#shbar{position:sticky;bottom:0;z-index:25;display:flex;align-items:center;gap:8px;margin-top:18px;padding:6px 8px;background:var(--bg);border-radius:16px;box-shadow:var(--raise-s)}
+#shbar[hidden]{display:none}
+.sh-loc{flex:none;max-width:36%;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-loc b{color:var(--ink)}.sh-loc i{font-style:normal;opacity:.5;margin:0 3px}
+.sh-tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;-webkit-overflow-scrolling:touch}
+.sh-tabs::-webkit-scrollbar{display:none}
+.sh-t{flex:none;display:flex;align-items:center;border-radius:10px;box-shadow:var(--raise-s);background:var(--bg)}
+.sh-t.on{box-shadow:var(--inset-s)}
+.sh-b{border:0;background:none;color:var(--ink);padding:6px 12px;font-size:13px;font-weight:600;min-height:34px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;white-space:nowrap}
+.sh-t.on .sh-b{color:var(--em)}
+.sh-b small{background:var(--line);border-radius:99px;padding:0 7px;font-size:11px;font-weight:500}
+.sh-t.on .sh-b small{background:var(--em);color:var(--on-em)}
+.sh-b em{font-style:normal;font-size:11px;color:var(--mut);font-weight:500}
+.sh-x{border:0;background:none;color:var(--mut);padding:4px;border-radius:50%;min-width:30px;min-height:30px;display:inline-grid;place-items:center}
+.sh-x:hover,.sh-x:focus-visible{color:var(--em);box-shadow:var(--inset-s)}.sh-x.dg:hover{color:var(--bd-tx)}
+.sh-in{width:150px;min-height:34px;margin:2px}
+.sh-add,.sh-nav{flex:none;min-width:38px;min-height:38px;border:0;border-radius:12px;background:var(--bg);color:var(--em);box-shadow:var(--raise-s);display:inline-grid;place-items:center;font-weight:700}
+.sh-add:active,.sh-nav:active{box-shadow:var(--inset-s)}
+.sh-sum{padding:8px 12px;border-radius:12px;box-shadow:var(--inset-s);font-size:13px;margin:8px 0 2px;line-height:1.5}
+.sh-sum i{font-style:normal;opacity:.5;margin:0 3px}
+.sh-dl{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+@media(max-width:860px){#shbar{bottom:calc(70px + env(safe-area-inset-bottom,0px));flex-wrap:wrap}.sh-loc{flex:1 1 100%;max-width:none}.sh-tabs{flex:1 1 0}}
+@media(pointer:coarse){.sh-b{min-height:44px}.sh-x{min-width:40px;min-height:40px}}
+

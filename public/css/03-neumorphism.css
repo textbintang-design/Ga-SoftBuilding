@@ -1,0 +1,48 @@
+
+/* NEUMORPHISM — permukaan "timbul" (raise) dan "tekan" (inset). Semua warna dari tokens.css */
+aside{background:var(--bg);box-shadow:8px 0 18px -10px var(--nd)}
+.card{background:var(--bg);box-shadow:var(--raise);transition:box-shadow .3s}
+.card:hover{box-shadow:10px 10px 22px var(--nd),-10px -10px 22px var(--nl)}
+.card.box:hover,.card.tw:hover{box-shadow:var(--raise)}
+nav a,.grp{transition:box-shadow .25s,color .25s}
+nav a:hover{box-shadow:var(--raise-s)}
+nav a.on{box-shadow:var(--inset-s);color:var(--em);font-weight:700}
+.grp{color:var(--em)}
+.logo{color:var(--ink)}
+.logo span{color:var(--em)}
+.net{background:var(--bg);box-shadow:var(--inset-s);color:var(--mut)}.net.on{color:var(--em)}
+.pc{background:var(--em);color:var(--on-em)}
+#burger,#coll{background:var(--bg);color:var(--ink);border:0;box-shadow:var(--raise-s);border-radius:14px;min-width:44px;min-height:44px;cursor:pointer}
+#coll{border-radius:99px;min-width:30px}
+button.btn{background:var(--bg);color:var(--em);box-shadow:var(--raise-s);transition:box-shadow .2s,transform .2s}
+button.btn:hover{box-shadow:6px 6px 12px var(--nd),-6px -6px 12px var(--nl)}
+button.btn:active{box-shadow:var(--inset-s);transform:none}
+#addBtn{background:linear-gradient(145deg,var(--em),var(--em2));color:var(--on-em)}
+button.btn.danger{color:var(--bd-tx)}
+.chip{background:var(--bg);box-shadow:var(--raise-s)}.chip:active,.chip.on{box-shadow:var(--inset-s);color:var(--em)}
+input,select{background:var(--bg);box-shadow:var(--inset-s)}
+input::placeholder{color:var(--mut);opacity:.8}
+input:focus,select:focus{outline:none;box-shadow:var(--inset-s),0 0 0 3px var(--em)}
+select option{background:var(--bg);color:var(--ink)}
+th{color:var(--em2);border-bottom:2px solid var(--line)}
+.frow th{border-bottom:2px solid var(--line);color:var(--ink)}
+td{border-bottom:1px solid var(--line)}
+tbody tr:hover{background:rgba(15,107,79,.07)}
+.badge{background:var(--bg);box-shadow:var(--inset-s);color:var(--ink)}
+.badge.ok{background:var(--ok-bg);color:var(--ok-tx);box-shadow:none}
+.badge.warn{background:var(--wn-bg);color:var(--wn-tx);box-shadow:none}
+.badge.bad{background:var(--bd-bg);color:var(--bd-tx);box-shadow:none}
+.bar{background:var(--bg);box-shadow:var(--inset-s)}.bar i{background:linear-gradient(90deg,var(--em2),var(--em))}
+.stat .ic{background:var(--bg);box-shadow:var(--inset-s)}
+.del:hover{color:var(--bd-tx);box-shadow:var(--inset-s)}.ed:hover{color:var(--em);box-shadow:var(--inset-s)}
+.modal{background:rgba(6,36,27,.5)}
+.dd-b{background:var(--bg);box-shadow:var(--raise-s)}.dd.open .dd-b{box-shadow:var(--inset-s)}
+.dd-b small,.dd-i small{background:var(--em);color:var(--on-em)}
+.dd-m{background:var(--bg);box-shadow:var(--raise)}
+.dd-i:hover{box-shadow:var(--raise-s)}.dd-i.on{box-shadow:var(--inset-s);color:var(--em);font-weight:700}
+.toast{background:var(--ink);color:var(--bg);box-shadow:var(--raise)}
+.thn{background:var(--em);color:var(--on-em)}
+.th{box-shadow:var(--raise-s)}
+.pvi{box-shadow:var(--raise-s)}
+.lbt img:hover{opacity:1}
+
